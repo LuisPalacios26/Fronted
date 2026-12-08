@@ -18,7 +18,7 @@ export default function Login() {
   const [enviando, setEnviando] = useState(false);
   const [demos, setDemos] = useState([]);
 
-  useEffect(() => { auth.demoUsers().then(setDemos).catch(() => {}); }, []);
+  useEffect(() => { auth.demoUsers().then(setDemos).catch(() => { }); }, []);
 
   const entrar = async (e, mail = email, pw = password) => {
     e?.preventDefault();
@@ -42,7 +42,7 @@ export default function Login() {
           <span><strong>EduPro</strong><small>Aula Virtual Universitaria</small></span>
         </div>
         <div>
-          <h1>Tu universidad, en un solo lugar.</h1>
+          <h1>Los mejores en el rubro.</h1>
           <p>Accede a tus cursos, materiales, tareas, evaluaciones en línea, foros y clases en vivo desde cualquier dispositivo.</p>
         </div>
         <div className="login-feats">
