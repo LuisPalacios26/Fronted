@@ -1,12 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { GraduationCap, Mail, Lock, BookOpen, Video, ClipboardCheck, MessagesSquare, LogIn } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { auth } from '../api';
-import { DEMO_PASSWORD } from '../api/seed';
-import { Avatar, Field } from '../components/ui';
-
-const ROL_LABEL = { ADMIN: 'Administrador', COORDINADOR: 'Coordinador', DOCENTE: 'Docente', ESTUDIANTE: 'Estudiante' };
+import { Field } from '../components/ui';
 
 export default function Login() {
   const { login } = useAuth();
@@ -16,9 +12,6 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [enviando, setEnviando] = useState(false);
-  const [demos, setDemos] = useState([]);
-
-  useEffect(() => { auth.demoUsers().then(setDemos).catch(() => { }); }, []);
 
   const entrar = async (e, mail = email, pw = password) => {
     e?.preventDefault();
@@ -77,21 +70,6 @@ export default function Login() {
             </button>
           </form>
 
-          <div className="divider">Acceso rápido de demostración</div>
-          <div className="demo-users">
-            {demos.map((u) => (
-              <button key={u.id} type="button" className="demo-user" disabled={enviando} onClick={() => entrar(null, u.email, DEMO_PASSWORD)}>
-                <Avatar usuario={u} size={30} />
-                <span>
-                  <strong className="ellipsis">{u.nombres} {u.apellidos.split(' ')[0]}</strong>
-                  <small>{ROL_LABEL[u.rol]}</small>
-                </span>
-              </button>
-            ))}
-          </div>
-          <p className="muted small mt">
-            Datos simulados (sin backend). Contraseña de todos los usuarios demo: <span className="code-pill">{DEMO_PASSWORD}</span>
-          </p>
         </div>
       </section>
     </div>

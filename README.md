@@ -1,9 +1,7 @@
 # EduPro · Aula Virtual Universitaria (Frontend)
 
-Frontend en **React + Vite** para el aula virtual EduPro. No necesita backend:
-la carpeta `src/api` simula la API REST y la base de datos PostgreSQL del
-script DDL (mismas tablas y columnas), guardando los cambios en el
-`localStorage` del navegador.
+Frontend en **React + Vite** conectado a la API REST real:
+https://backend-edupro.onrender.com/api/docs/
 
 ## Ejecutar
 
@@ -13,43 +11,27 @@ npm run dev      # http://localhost:5173
 npm run build    # compila a dist/
 ```
 
-## Usuarios de demostración
+## Conexión con el backend
 
-Contraseña para todos: `edupro123` (también hay botones de acceso rápido en el login).
-
-| Rol          | Correo                          |
-|--------------|---------------------------------|
-| ADMIN        | admin@edupro.edu.pe             |
-| COORDINADOR  | coordinacion@edupro.edu.pe      |
-| DOCENTE      | cmendoza@edupro.edu.pe          |
-| DOCENTE      | lfernandez@edupro.edu.pe        |
-| ESTUDIANTE   | ana.gutierrez@edupro.edu.pe     |
-| ESTUDIANTE   | bruno.castillo@edupro.edu.pe    |
-
-Para volver a los datos iniciales: **Mi perfil → Restablecer datos**.
+- **Desarrollo:** `npm run dev` reenvía `/api` al backend mediante el proxy de Vite (sin problemas de CORS).
+- **Producción:** usa `https://backend-edupro.onrender.com/api`. Puedes cambiarlo con `VITE_API_URL` (ver `.env.example`).
+  El dominio donde se despliegue el front debe estar permitido en el CORS del backend.
+- Autenticación JWT: el token se guarda en `localStorage` (`edupro_token`) y se envía como `Authorization: Bearer`.
+- El servidor de Render puede tardar ~30-60 s en responder la primera vez (arranque en frío).
 
 ## Estructura
 
 ```
 src/
   api/
-    seed.js    Datos semilla: una clave por tabla del DDL
-    db.js      Motor simulado: UNIQUE, FK (CASCADE / SET NULL / RESTRICT),
-               DEFAULTs, updated_at automático (triggers) y auditoría
-    index.js   "Endpoints" (auth, usuarios, academico, cursos, matriculas,
-               contenido, tareas, entregas, evaluaciones, anuncios, foros,
-               sesiones, asistencias, notificaciones, vistas, dashboard, sistema)
+    index.js   Cliente HTTP + un módulo por recurso (auth, usuarios, academico, cursos,
+               matriculas, contenido, tareas, entregas, evaluaciones, anuncios, foros,
+               sesiones, asistencias, notificaciones, vistas, dashboard, sistema).
+               Adapta las respuestas del backend a lo que esperan las pantallas.
   context/     Sesión (AuthContext) y notificaciones toast
   components/  Layout, tarjetas y componentes de UI
   pages/       Páginas por rol, aula del curso (pages/curso) y administración (pages/admin)
 ```
-
-### Conectar el backend real
-
-Cada función de `src/api/index.js` documenta el endpoint que imita
-(p. ej. `GET /api/cursos/:id/tareas`). Para usar tu API real, reemplaza el
-cuerpo de esas funciones por llamadas `fetch`/`axios` que devuelvan el mismo
-formato; las páginas no necesitan cambios.
 
 ## Funcionalidades
 
